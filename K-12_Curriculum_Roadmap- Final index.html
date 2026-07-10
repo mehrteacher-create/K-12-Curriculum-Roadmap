@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K–12 English Curriculum Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#faf6ef;
+    --paper-alt:#f2ece0;
+    --ink:#241f1a;
+    --ink-soft:#5c5347;
+    --line:#e2d8c6;
+    --card:#ffffff;
+
+    --band-k:#f2a541;
+    --band-k-soft:#fdecd0;
+    --band-a1:#e8743a;
+    --band-a1-soft:#fce3d6;
+    --band-a2:#1f8a70;
+    --band-a2-soft:#d9efe8;
+    --band-b1:#2f6690;
+    --band-b1-soft:#dbe9f2;
+    --band-b2:#6a4c93;
+    --band-b2-soft:#e6dff2;
+
+    --shadow: 0 1px 2px rgba(36,31,26,0.04), 0 8px 24px -12px rgba(36,31,26,0.18);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #fff7ea 0%, transparent 60%),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding:0 0 80px 0;
+  }
+
+  a{color:inherit;}
+
+  /* ---------- HEADER ---------- */
+  .hero{
+    padding:52px 24px 28px;
+    max-width:1040px;
+    margin:0 auto;
+    text-align:center;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:14px;
+  }
+  .eyebrow span{
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    padding:5px 12px;
+    border-radius:999px;
+  }
+  h1{
+    font-family:'Fraunces',serif;
+    font-optical-sizing:auto;
+    font-weight:700;
+    font-size:clamp(32px,5vw,54px);
+    line-height:1.04;
+    margin:0 0 4px;
+    letter-spacing:-0.01em;
+  }
+  h1 em{
+    font-style:italic;
+    font-weight:400;
+    background:linear-gradient(90deg,var(--band-k),var(--band-a1) 30%,var(--band-a2) 55%,var(--band-b1) 78%,var(--band-b2));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .sub{
+    font-size:16.5px;
+    color:var(--ink-soft);
+    max-width:640px;
+    margin:0 auto 6px;
+    line-height:1.55;
+  }
+
+  /* legend */
+  .legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:center;
+    margin-top:26px;
+  }
+  .legend-chip{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-size:12.5px;
+    font-weight:600;
+    padding:7px 12px 7px 8px;
+    border-radius:999px;
+    background:var(--card);
+    border:1px solid var(--line);
+    color:var(--ink-soft);
+  }
+  .dot{width:9px;height:9px;border-radius:50%;flex:none;}
+
+  /* ---------- CONTROLS ---------- */
+  .controls{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:rgba(250,246,239,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    padding:14px 24px;
+  }
+  .controls-inner{
+    max-width:1040px;
+    margin:0 auto;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .filters{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .filter-btn{
+    font-family:'Inter',sans-serif;
+    font-size:13px;
+    font-weight:700;
+    padding:8px 14px;
+    border-radius:10px;
+    border:1.5px solid var(--line);
+    background:var(--card);
+    color:var(--ink-soft);
+    cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s ease, color .12s ease, border-color .12s ease;
+  }
+  .filter-btn:hover{transform:translateY(-1px); box-shadow:var(--shadow);}
+  .filter-btn.active{
+    color:#fff;
+    border-color:transparent;
+  }
+  .filter-btn[data-band="all"].active{background:var(--ink);}
+  .filter-btn[data-band="k"].active{background:var(--band-k);}
+  .filter-btn[data-band="a1"].active{background:var(--band-a1);}
+  .filter-btn[data-band="a2"].active{background:var(--band-a2);}
+  .filter-btn[data-band="b1"].active{background:var(--band-b1);}
+  .filter-btn[data-band="b2"].active{background:var(--band-b2);}
+
+  .action-btns{display:flex;gap:8px;}
+  .icon-btn{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-family:'Inter',sans-serif;
+    font-size:13px;
+    font-weight:700;
+    padding:8px 14px;
+    border-radius:10px;
+    border:1.5px solid var(--ink);
+    background:var(--ink);
+    color:var(--paper);
+    cursor:pointer;
+    transition:transform .12s ease, opacity .12s ease;
+  }
+  .icon-btn.secondary{
+    background:transparent;
+    color:var(--ink);
+  }
+  .icon-btn:hover{transform:translateY(-1px);}
+  .icon-btn:active{transform:translateY(0);}
+
+  /* ---------- ROADMAP ---------- */
+  .roadmap{
+    max-width:880px;
+    margin:36px auto 0;
+    padding:0 24px;
+    position:relative;
+  }
+  .spine{
+    position:absolute;
+    left:47px;
+    top:6px;
+    bottom:60px;
+    width:3px;
+    border-radius:3px;
+    background:linear-gradient(180deg,var(--band-k),var(--band-a1) 26%,var(--band-a2) 55%,var(--band-b1) 80%,var(--band-b2));
+    opacity:.55;
+  }
+
+  .grade-card{
+    position:relative;
+    padding-left:90px;
+    margin-bottom:14px;
+    transition:opacity .2s ease, max-height .2s ease;
+  }
+  .grade-card.hidden{display:none;}
+
+  .node{
+    position:absolute;
+    left:30px;
+    top:14px;
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:13px;
+    color:#fff;
+    box-shadow:0 0 0 6px var(--paper);
+    z-index:2;
+  }
+
+  .card-inner{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+
+  .card-head{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:16px 20px;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    user-select:none;
+  }
+  .card-head:hover{background:var(--paper-alt);}
+
+  .grade-title{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:19px;
+    letter-spacing:-.01em;
+    flex:none;
+    min-width:150px;
+  }
+  .badge{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    font-weight:500;
+    padding:4px 9px;
+    border-radius:7px;
+    white-space:nowrap;
+  }
+  .age-text{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    flex:1;
+  }
+  .chev{
+    flex:none;
+    width:18px;height:18px;
+    color:var(--ink-soft);
+    transition:transform .25s ease;
+  }
+  .grade-card.open .chev{transform:rotate(180deg);}
+
+  .card-body{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .32s ease;
+  }
+  .grade-card.open .card-body{
+    /* max-height set inline via JS for accurate animation */
+  }
+
+  .body-inner{
+    padding:4px 20px 22px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    border-top:1px solid var(--line);
+    padding-top:18px;
+  }
+  @media (max-width:640px){
+    .body-inner{grid-template-columns:1fr;}
+  }
+
+  .field{
+    background:var(--paper-alt);
+    border-radius:12px;
+    padding:14px 15px;
+  }
+  .field-label{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    font-weight:600;
+    margin-bottom:8px;
+  }
+  .field-label svg{width:14px;height:14px;flex:none;}
+  .field p{
+    margin:0;
+    font-size:13.6px;
+    line-height:1.58;
+    color:var(--ink);
+  }
+  .field.links p a{
+    text-decoration:underline;
+    text-decoration-color:var(--line);
+    text-underline-offset:3px;
+    font-weight:600;
+  }
+  .field.links p a:hover{ text-decoration-color:currentColor; }
+
+  /* copy button on each card */
+  .copy-btn{
+    flex:none;
+    background:none;
+    border:1px solid var(--line);
+    border-radius:8px;
+    width:30px;height:30px;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    color:var(--ink-soft);
+    transition:background .15s ease, color .15s ease;
+  }
+  .copy-btn:hover{background:var(--paper-alt); color:var(--ink);}
+  .copy-btn svg{width:14px;height:14px;}
+  .copy-btn.copied{color:var(--band-a2);}
+
+  /* inline ESL KidStuff topic links inside grammar/vocab text */
+  .field p a.topic-link{
+    text-decoration:underline;
+    text-decoration-style:dotted;
+    text-decoration-color:currentColor;
+    text-underline-offset:2px;
+    font-weight:600;
+    color:var(--band-a1);
+  }
+  .field p a.topic-link:hover{ text-decoration-style:solid; opacity:.8; }
+  .field p a.topic-link:visited{ color:var(--band-b2); }
+
+  footer{
+    max-width:880px;
+    margin:40px auto 0;
+    padding:20px 24px 0;
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:12.5px;
+  }
+
+  @media print{
+    .controls{display:none;}
+    .spine{display:none;}
+    .grade-card{padding-left:0;}
+    .node{display:none;}
+    .card-body{max-height:none !important;}
+    .grade-card{page-break-inside:avoid;}
+    body{background:#fff;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow"><span>Teacher Reference</span></div>
+  <h1>The <em>K–12</em> English<br>Curriculum Roadmap</h1>
+  <p style="font-weight:700;color:#374151;font-size:1.05rem;margin-top:2px;">Designed and developed by: Mehrdad Ataee</p>
+  <p style="color:#dc2626;font-size:0.8rem;margin-top:2px;">This website (www.eslkidstuff.com) is tailored for children and teenagers, so it does not support higher age groups. For some titles you can manually search for a match on the site.</p>
+</div>
+
+<div class="controls">
+  <div class="controls-inner">
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-band="all">All Grades</button>
+      <button class="filter-btn" data-band="k">Kindergarten</button>
+      <button class="filter-btn" data-band="a1">Grades 1–4</button>
+      <button class="filter-btn" data-band="a2">Grades 5–8</button>
+      <button class="filter-btn" data-band="b1">Grades 9–11</button>
+      <button class="filter-btn" data-band="b2">Grade 12</button>
+    </div>
+    <div class="action-btns">
+      <button class="icon-btn secondary" id="toggleAllBtn">Expand All</button>
+      <button class="icon-btn" id="printBtn">Print / Save PDF</button>
+    </div>
+  </div>
+</div>
+
+<div class="roadmap">
+  <div class="spine"></div>
+  <div id="cardList"></div>
+</div>
+
+<footer>Built for classroom use — no textbook required. Share freely with your teaching team.</footer>
+
+<script>
+const BAND_COLORS = {
+  k:  {solid:'var(--band-k)',  soft:'var(--band-k-soft)'},
+  a1: {solid:'var(--band-a1)', soft:'var(--band-a1-soft)'},
+  a2: {solid:'var(--band-a2)', soft:'var(--band-a2-soft)'},
+  b1: {solid:'var(--band-b1)', soft:'var(--band-b1-soft)'},
+  b2: {solid:'var(--band-b2)', soft:'var(--band-b2-soft)'}
+};
+
+const DATA = [
+{grade:"Kindergarten", node:"K", band:"k", age:"Ages 4–6 · Pre-A1",
+ kidstuffUrl:"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/intro-lesson-ages-3-7/",
+ grammar:"Simple <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/intro-lesson-ages-3-7/\" target=\"_blank\" rel=\"noopener\">greetings</a> and self-introduction; imperative action verbs; possession with have/has; basic prepositions (in, on, at).",
+ vocab:"Greetings (hello, good morning, goodbye, how are you); numbers 1–20; <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/colors-lesson-plan/\" target=\"_blank\" rel=\"noopener\">colors</a>; <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/farm-animals-lesson-plan/\" target=\"_blank\" rel=\"noopener\">animals</a> (cat, dog, frog, elephant, cow); <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/parts-of-the-body-lesson-plan/\" target=\"_blank\" rel=\"noopener\">body parts</a> (leg, arm, finger); action verbs (sit down, stand up, dance, wave); <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/classroom-objects-lesson-plan/\" target=\"_blank\" rel=\"noopener\">classroom objects</a> (chair, desk, board); <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/family-lesson-plan/\" target=\"_blank\" rel=\"noopener\">family members</a> (father, mother, sister, brother); the alphabet; <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/clothes-lesson-plan/\" target=\"_blank\" rel=\"noopener\">clothes</a> (skirt, shirt, coat, shoes); <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/weather-lesson-plan/\" target=\"_blank\" rel=\"noopener\">weather</a> & <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/seasons-lesson-plan/\" target=\"_blank\" rel=\"noopener\">seasons</a>.",
+ activities:"Mask-making and painting; action songs and chants; \"Greetings double-dash\" game; numbers song; flashcard matching; picture-card sorting; simple role-play; \"final day\" celebration play.",
+ links:[["Super Simple Songs (YouTube)","https://www.youtube.com/user/SuperSimpleSongs"],["British Council – LearnEnglish Kids","https://learnenglishkids.britishcouncil.org/"],["Starfall.com","https://www.starfall.com/"],["PBS Kids Games","https://pbskids.org/games"]]},
+
+{grade:"Grade 1", node:"1", band:"a1", age:"Ages 6–7 · A1",
+ kidstuffUrl:"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/toys-lesson-plan/",
+ grammar:"Hi/Hello greetings; My name is…; possessive adjectives (my, your, his, her); demonstratives (this is…); <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/prepositions-of-location-lesson-plan/\" target=\"_blank\" rel=\"noopener\">prepositions of place</a> (on, in, at, under, behind); there is (singular).",
+ vocab:"Numbers 1–20; <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/colors-lesson-plan/\" target=\"_blank\" rel=\"noopener\">colors</a>; classroom & school objects; nature words (rock, grass, river, mountain); adjectives (beautiful, tall, small, big); animals; <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/feelings-emotions-lesson-plan/\" target=\"_blank\" rel=\"noopener\">feelings</a> (sad, happy); <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/toys-lesson-plan/\" target=\"_blank\" rel=\"noopener\">toys</a> (baby doll, teddy bear); <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/rooms-of-a-house-lesson-plan/\" target=\"_blank\" rel=\"noopener\">rooms and furniture</a> (kitchen, living room, sofa, armchair).",
+ activities:"\"Time bomb\" vocabulary game; identity-parade game; run-and-tell game; mingle game; spelling lotto; picture-card matching; toy \"packing\" game; group singing.",
+ links:[["LearnEnglish Kids – Grammar & Vocabulary Games","https://learnenglishkids.britishcouncil.org/grammar-vocabulary"],["ABCya","https://www.abcya.com/"],["Storyline Online","https://storylineonline.net/"],["Oxford Owl for Reading","https://www.oxfordowl.co.uk/"]]},
+
+{grade:"Grade 2", node:"2", band:"a1", age:"Ages 7–8 · A1",
+ kidstuffUrl:"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/can-for-ability-lesson-plan/",
+ grammar:"<a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/can-for-ability-lesson-plan/\" target=\"_blank\" rel=\"noopener\">Can/can't for ability</a>; ability questions (Can you…?); Where is…? location questions; simple present with jobs (What does your father do?); likes/dislikes (I like… / I don't like…).",
+ vocab:"Animal abilities; <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/family-lesson-plan/\" target=\"_blank\" rel=\"noopener\">family relations</a> (grandfather, nephew, niece); <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/jobs-lesson-plan/\" target=\"_blank\" rel=\"noopener\">jobs and occupations</a>; food, drinks & vegetables (pasta, cake, soup, tea, coffee); <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/clothes-lesson-plan/\" target=\"_blank\" rel=\"noopener\">clothes and appearance</a> (jeans, cardigan, tie); possession.",
+ activities:"Talent-scout ability game; hide-and-seek; job-matching card game; cooking-themed vocabulary game; bingo; role-play interviews; \"make-up\" appearance game.",
+ links:[["LearnEnglish Kids – Grammar Games","https://learnenglishkids.britishcouncil.org/grammar-vocabulary"],["ESL Games Plus","https://www.eslgamesplus.com/"],["ICT Games","https://www.ictgames.com/"],["Turtle Diary","https://www.turtlediary.com/"]]},
+
+{grade:"Grade 3", node:"3", band:"a1", age:"Ages 8–9 · A1+",
+ kidstuffUrl:"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/actions-present-continuous-lesson-plan/",
+ grammar:"Contracted pronouns (I'm, he's, they're); <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/actions-present-continuous-lesson-plan/\" target=\"_blank\" rel=\"noopener\">present continuous</a> (I am speaking English now); <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/telling-the-time-lesson-plan/\" target=\"_blank\" rel=\"noopener\">telling the time</a> (What time is it? It's ten o'clock); simple <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/health-sickness-lesson-plan/\" target=\"_blank\" rel=\"noopener\">health expressions</a> (What's the matter? I have a headache).",
+ vocab:"Numbers review through storytelling; nature and <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/classroom-objects-lesson-plan/\" target=\"_blank\" rel=\"noopener\">classroom objects</a> revisited in new sentence types; <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/seasons-lesson-plan/\" target=\"_blank\" rel=\"noopener\">seasons</a> (summer, winter); everyday problems and <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/feelings-emotions-lesson-plan/\" target=\"_blank\" rel=\"noopener\">feelings</a>; toy and object descriptions.",
+ activities:"Explosion vocabulary game; silent-ball speaking game; \"spin the bottle\" question game; \"stop the bus\" category game; DVD-based animal discussion; mask-making with dialogue.",
+ links:[["ESL Games World","https://www.eslgamesworld.com/"],["LearnEnglish Kids – Grammar","https://learnenglishkids.britishcouncil.org/grammar-vocabulary"],["Quizlet","https://quizlet.com/"],["Kahoot!","https://kahoot.com/"]]},
+
+{grade:"Grade 4", node:"4", band:"a1", age:"Ages 9–10 · A2−",
+ kidstuffUrl:"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/comparing-things-comparative-adjectives-lesson-plan/",
+ grammar:"Possessive 's; suggestions with Let's…; origin questions (Where are you from?); there is / there are with countable & uncountable nouns; basic <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/comparing-things-comparative-adjectives-lesson-plan/\" target=\"_blank\" rel=\"noopener\">comparatives</a> (taller than).",
+ vocab:"Extended <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/family-lesson-plan/\" target=\"_blank\" rel=\"noopener\">family tree</a>; <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/jobs-lesson-plan/\" target=\"_blank\" rel=\"noopener\">jobs</a> and habits (usually, always); food and drink preferences; <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/clothes-lesson-plan/\" target=\"_blank\" rel=\"noopener\">clothing colors</a>; <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/rooms-of-a-house-lesson-plan/\" target=\"_blank\" rel=\"noopener\">homes and housing</a> (I live in…); adjectives for size and comparison.",
+ activities:"Typhoon vocabulary game; \"vanishing object\" memory game; picture-puzzle food game; whisper/telephone game; word-recognition relay; role-play interviews about home life.",
+ links:[["ESL Games Plus","https://www.eslgamesplus.com/"],["Turtle Diary Grammar","https://www.turtlediary.com/"],["LearnEnglish Kids – Reading","https://learnenglishkids.britishcouncil.org/short-stories"],["Quizlet Live","https://quizlet.com/features/live"]]},
+
+{grade:"Grade 5", node:"5", band:"a2", age:"Ages 10–11 · A2",
+ kidstuffUrl:"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/comparing-things-superlative-adjectives-lesson-plan/",
+ grammar:"<a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/actions-present-continuous-lesson-plan/\" target=\"_blank\" rel=\"noopener\">Present continuous</a> for current actions; time prepositions and daily routine language; <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/comparing-things-superlative-adjectives-lesson-plan/\" target=\"_blank\" rel=\"noopener\">comparatives & superlatives</a> (faster than, the tallest); <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/can-for-ability-lesson-plan/\" target=\"_blank\" rel=\"noopener\">modal can for ability</a>; imperatives with adverbs; countable/uncountable nouns; there is/are review.",
+ vocab:"<a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/days-of-the-week-lesson-plan/\" target=\"_blank\" rel=\"noopener\">Days of the week</a>, <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/months-of-the-year-lesson-plan/\" target=\"_blank\" rel=\"noopener\">months</a>, <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/seasons-lesson-plan/\" target=\"_blank\" rel=\"noopener\">seasons</a>; animals, vegetables and fruits; <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/parts-of-the-body-lesson-plan/\" target=\"_blank\" rel=\"noopener\">body parts</a>; classroom instructions; <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/adverbs-of-frequency-lesson-plan/\" target=\"_blank\" rel=\"noopener\">frequency adverbs</a> (always, often, sometimes, never); hobbies, free-time activities and jobs.",
+ activities:"Rainbow song; board-scramble spelling game; \"bet you can't\" challenge game; Simon Says; blind-fold guessing game; \"give me\" instruction game; treasure hunt for prepositions.",
+ links:[["ESL Games World","https://www.eslgamesworld.com/"],["EnglishClub for Kids","https://www.englishclub.com/kids/"],["BBC Bitesize","https://www.bbc.co.uk/bitesize"],["Kahoot!","https://kahoot.com/"]]},
+
+{grade:"Grade 6", node:"6", band:"a2", age:"Ages 11–12 · A2",
+ kidstuffUrl:"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/future-plans-using-going-to-lesson-plan/",
+ grammar:"<a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/future-plans-using-going-to-lesson-plan/\" target=\"_blank\" rel=\"noopener\">Going to future</a> for plans; <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/describing-people-adjectives-lesson-plan/\" target=\"_blank\" rel=\"noopener\">descriptive adjectives and personal descriptions</a>; question word how many; gerunds vs. infinitives for likes/dislikes (I like swimming / I want to speak English); modal must for obligation; simple past and was/were.",
+ vocab:"<a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/future-plans-using-going-to-lesson-plan/\" target=\"_blank\" rel=\"noopener\">Future plans</a> and time expressions; personality adjectives (handsome, clever, shy, smart); hobbies and preferences; obligations and homework routines; past activities and irregular verbs.",
+ activities:"Charades; battleship grammar game; \"guess who\" description game; adjective-action game; \"cross the river\" game; irregular-verb chart race; blindfold-course game.",
+ links:[["Quizlet","https://quizlet.com/"],["Kahoot!","https://kahoot.com/"],["ESL Games Plus","https://www.eslgamesplus.com/"],["Grammar Bytes","https://chompchomp.com/"]]},
+
+{grade:"Grade 7", node:"7", band:"a2", age:"Ages 12–13 · A2+",
+ kidstuffUrl:"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/describing-things-adjectives-lesson-plan/",
+ grammar:"Present simple vs. <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/actions-present-continuous-lesson-plan/\" target=\"_blank\" rel=\"noopener\">present continuous</a> review; simple present with countries/nationalities; comparisons; there is/are with some/any; <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/describing-things-adjectives-lesson-plan/\" target=\"_blank\" rel=\"noopener\">adjectives with -ed/-ing</a>; modal should for suggestions; question words review (how old, what, who, how many, when, where).",
+ vocab:"Countries and nationalities; <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/family-lesson-plan/\" target=\"_blank\" rel=\"noopener\">extended family</a> and titles; likes/dislikes and frequency; <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/classroom-objects-lesson-plan/\" target=\"_blank\" rel=\"noopener\">classroom objects</a>, school subjects, days and times; <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/health-sickness-lesson-plan/\" target=\"_blank\" rel=\"noopener\">health and illness</a>; food and eating habits; holidays and free time.",
+ activities:"Battleship vocabulary game; riddles; bingo with objects song; charades for health/illness; scrambled-word sentence race; newspaper/magazine picture description.",
+ links:[["EnglishClub.com","https://www.englishclub.com/"],["Perfect English Grammar","https://www.perfect-english-grammar.com/"],["ESL-Lab (Easy)","https://www.esl-lab.com/"],["Duolingo","https://www.duolingo.com/"]]},
+
+{grade:"Grade 8", node:"8", band:"a2", age:"Ages 13–14 · A2+/B1−",
+ kidstuffUrl:"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/directions-lesson-plan/",
+ grammar:"Can't/must/mustn't for ability and obligation; adverbs of manner; <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/future-plans-using-going-to-lesson-plan/\" target=\"_blank\" rel=\"noopener\">going to future</a> review; possessive pronouns (mine, yours); <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/directions-lesson-plan/\" target=\"_blank\" rel=\"noopener\">directions and advice language</a> (should, turn left, go straight); simple past with used to for past habits; storytelling in the past.",
+ vocab:"Culture and opinions (I think that…); giving directions; past lives of the student and of famous people; time markers (before, during, after); mystery/story reading.",
+ activities:"Run-and-write action game; Nim and tic-tac-toe grammar games; Shiritori/Doublets word-chain games; \"I went to the market\" storytelling game; crazy-face improvisation game.",
+ links:[["Quizlet Live","https://quizlet.com/features/live"],["Duolingo","https://www.duolingo.com/"],["EnglishClub.com","https://www.englishclub.com/"],["News in Levels (Level 1)","https://www.newsinlevels.com/"]]},
+
+{grade:"Grade 9", node:"9", band:"b1", age:"Ages 14–15 · B1 (Lower Intermediate)",
+ kidstuffUrl:"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/",
+ grammar:"Wh-questions with be; simple present short answers; subject pronouns & possessive adjectives; demonstratives; comparisons with adjectives; simple present yes/no and wh-questions; <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/actions-present-continuous-lesson-plan/\" target=\"_blank\" rel=\"noopener\">present continuous</a> yes/no and wh-questions; <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/adverbs-of-frequency-lesson-plan/\" target=\"_blank\" rel=\"noopener\">adverbs of frequency</a>.",
+ vocab:"Introductions, names, nationalities, occupations and workplaces; daily schedules, clock time; shopping, prices and <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/clothes-lesson-plan/\" target=\"_blank\" rel=\"noopener\">clothing</a>; family and opinions; routines, exercise and abilities.",
+ activities:"Pair and group Q&A drills; dialogue building; listening and reading tasks; vocabulary-building games; role play with a communicative, information-gap approach.",
+ links:[["BBC Learning English (Beginner)","https://www.bbc.co.uk/learningenglish"],["News in Levels","https://www.newsinlevels.com/"],["elllo.org (Easy Listening)","https://elllo.org/"],["Cambridge Grammar in Use","https://www.cambridge.org/gb/cambridgeenglish/grammar/grammar-in-use"]]},
+
+{grade:"Grade 10", node:"10", band:"b1", age:"Ages 15–16 · B1",
+ kidstuffUrl:"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/",
+ grammar:"Simple past yes/no and wh-questions; <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/prepositions-of-location-lesson-plan/\" target=\"_blank\" rel=\"noopener\">prepositions of place</a>; countable/uncountable nouns; questions for <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/describing-people-adjectives-lesson-plan/\" target=\"_blank\" rel=\"noopener\">describing people</a>; modifiers with participles and prepositions; present perfect yes/no questions; regular/irregular past participles; present perfect vs. simple past contrast; modal verbs can/should; infinitive complements; modal verbs for requests (so, neither, too, either).",
+ vocab:"Past events and vacations; appearance, dress and <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/clothes-lesson-plan/\" target=\"_blank\" rel=\"noopener\">clothing styles</a>; unusual events, cities and countries/hometowns; medications, remedies, food and restaurants; world geography, invitations and leisure activities; telephone messages and life changes.",
+ activities:"Information-gap pair work; listening and reading comprehension tasks; grammar-focused dialogues; vocabulary-building card games; guided role play.",
+ links:[["BBC Learning English","https://www.bbc.co.uk/learningenglish"],["elllo.org","https://elllo.org/"],["News in Levels (Level 2)","https://www.newsinlevels.com/"],["EnglishCentral","https://www.englishcentral.com/"]]},
+
+{grade:"Grade 11", node:"11", band:"b1", age:"Ages 16–17 · B1+",
+ kidstuffUrl:"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/",
+ grammar:"Simple past with used to for habitual past actions; adverbs of quantity with countable/uncountable nouns; wishes; simple past vs. present perfect contrast; <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/future-plans-using-going-to-lesson-plan/\" target=\"_blank\" rel=\"noopener\">future with be going to</a> and will; modals for necessity and suggestion (have to, must); two-part (phrasal) verbs; infinitives and gerunds; infinitive complements; relative clauses of time.",
+ vocab:"Childhood and transportation; city services, houses and apartments, lifestyle changes; food, recipes, cooking methods, travel and vacations; household chores, complaints and requests; technology, holidays, festivals and customs.",
+ activities:"Pair/group discussion tasks; structured debate on lifestyle changes; recipe and instruction-writing activities; travel-planning role play; complaint/request dialogue practice.",
+ links:[["TED-Ed (with subtitles)","https://ed.ted.com/"],["BBC Learning English (Intermediate)","https://www.bbc.co.uk/learningenglish"],["NYT Learning Network","https://www.nytimes.com/section/learning"],["elllo.org (Intermediate)","https://elllo.org/"]]},
+
+{grade:"Grade 12", node:"12", band:"b2", age:"Ages 17–18 · B1+/B2−",
+ kidstuffUrl:"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/",
+ grammar:"Adverbial clauses of time; conditional sentences with if (real & unreal); passive voice (with by / without by); gerunds and short responses; past continuous, simple past and present perfect continuous contrast; participles as adjectives; relative clauses; modals and adverbs for permission/obligation; past modals; reported speech.",
+ vocab:"Life in the past, present and future; careers, job preferences and personality traits; landmarks and monuments; entertainment, movies and books; nonverbal communication and <a class=\"topic-link\" href=\"https://eslkidstuff.com/esl-lesson-plans-for-esl-kids-teachers/feelings-emotions-lesson-plan/\" target=\"_blank\" rel=\"noopener\">emotions</a>; money, hopes, predicaments and speculation; invitations and excuses.",
+ activities:"Structured debates and speculation discussions; reported-speech role play (retelling conversations); passive-voice news rewriting task; personality/careers interview simulation; timed reading and listening comprehension.",
+ links:[["BBC Learning English (Upper-Intermediate)","https://www.bbc.co.uk/learningenglish"],["TED Talks","https://www.ted.com/talks"],["News in Levels (Level 3)","https://www.newsinlevels.com/"],["Cambridge Write & Improve","https://writeandimprove.com/"]]}
+];
+
+const ICONS = {
+  grammar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  vocab: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>',
+  activities: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>',
+  links: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>',
+  chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>',
+  external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>'
+};
+
+const list = document.getElementById('cardList');
+
+DATA.forEach((d, i) => {
+  const c = BAND_COLORS[d.band];
+  const card = document.createElement('div');
+  card.className = 'grade-card';
+  card.dataset.band = d.band;
+
+  const linksHtml = d.links.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join(' &nbsp;·&nbsp; ');
+
+  card.innerHTML = `
+    <div class="node" style="background:${c.solid}">${d.node}</div>
+    <div class="card-inner">
+      <div class="card-head" data-idx="${i}">
+        <div class="grade-title">${d.grade}</div>
+        <span class="badge" style="background:${c.soft}; color:${c.solid}">${d.age.split(' · ')[1]}</span>
+        <div class="age-text">${d.age.split(' · ')[0]}</div>
+        <button class="copy-btn" data-idx="${i}" title="Copy this grade's plan">${ICONS.copy}</button>
+        <div class="chev">${ICONS.chev}</div>
+      </div>
+      <div class="card-body">
+        <div class="body-inner">
+          <div class="field" style="grid-column:1/-1">
+            <div class="field-label" style="color:${c.solid}">${ICONS.grammar}Core Language &amp; Grammar</div>
+            <p>${d.grammar}</p>
+          </div>
+          <div class="field">
+            <div class="field-label" style="color:${c.solid}">${ICONS.vocab}Themes &amp; Vocabulary</div>
+            <p>${d.vocab}</p>
+          </div>
+          <div class="field">
+            <div class="field-label" style="color:${c.solid}">${ICONS.activities}Interactive Activities &amp; Games</div>
+            <p>${d.activities}</p>
+          </div>
+          <div class="field links" style="grid-column:1/-1">
+            <div class="field-label" style="color:${c.solid}">${ICONS.links}Recommended Online Content</div>
+            <p>${linksHtml}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  list.appendChild(card);
+});
+
+// accordion logic
+function setBodyHeight(card, open){
+  const body = card.querySelector('.card-body');
+  if(open){
+    card.classList.add('open');
+    body.style.maxHeight = body.scrollHeight + 40 + 'px';
+  } else {
+    card.classList.remove('open');
+    body.style.maxHeight = '0px';
+  }
+}
+
+list.addEventListener('click', (e) => {
+  const head = e.target.closest('.card-head');
+  const copyBtn = e.target.closest('.copy-btn');
+  if(copyBtn){
+    e.stopPropagation();
+    const idx = +copyBtn.dataset.idx;
+    const d = DATA[idx];
+    const text = `${d.grade} (${d.age})\n\nGRAMMAR:\n${d.grammar}\n\nVOCABULARY:\n${d.vocab}\n\nACTIVITIES:\n${d.activities}\n\nRESOURCES:\n${d.links.map(l=>l[0]+': '+l[1]).join('\n')}`;
+    navigator.clipboard.writeText(text).then(()=>{
+      copyBtn.classList.add('copied');
+      copyBtn.innerHTML = ICONS.check;
+      setTimeout(()=>{copyBtn.classList.remove('copied'); copyBtn.innerHTML = ICONS.copy;}, 1400);
+    });
+    return;
+  }
+  if(head){
+    const card = head.closest('.grade-card');
+    const isOpen = card.classList.contains('open');
+    setBodyHeight(card, !isOpen);
+  }
+});
+
+// filters
+const filterBtns = document.querySelectorAll('.filter-btn');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const band = btn.dataset.band;
+    document.querySelectorAll('.grade-card').forEach(card => {
+      if(band === 'all' || card.dataset.band === band){
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  });
+});
+
+// expand/collapse all
+let allOpen = false;
+document.getElementById('toggleAllBtn').addEventListener('click', (e) => {
+  allOpen = !allOpen;
+  document.querySelectorAll('.grade-card:not(.hidden)').forEach(card => setBodyHeight(card, allOpen));
+  e.target.textContent = allOpen ? 'Collapse All' : 'Expand All';
+});
+
+// print
+document.getElementById('printBtn').addEventListener('click', () => {
+  document.querySelectorAll('.grade-card').forEach(card => setBodyHeight(card, true));
+  setTimeout(() => window.print(), 200);
+});
+
+// recalc heights on resize while open
+window.addEventListener('resize', () => {
+  document.querySelectorAll('.grade-card.open').forEach(card => {
+    const body = card.querySelector('.card-body');
+    body.style.maxHeight = body.scrollHeight + 40 + 'px';
+  });
+});
+</script>
+</body>
+</html>
